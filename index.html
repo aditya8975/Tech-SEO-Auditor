@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech SEO Auditor v5.0 Enterprise — Local-First, 1M-URL Technical SEO &amp; AI/MCP Platform</title>
+  <meta name="description" content="Standards-based technical SEO crawler, WCAG 2.2 auditor, server log analyzer, neural embeddings, Cloud Worker API, and 8-tool MCP server." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: #070b14; color: #e2e8f0; }
+    code, pre, .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .glass-card { background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(51, 65, 85, 0.65); backdrop-filter: blur(12px); }
+    .hero-glow { background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.16), transparent 60%), radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.12), transparent 45%); }
+    .code-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
+    .code-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-lg border border-emerald-500/40 bg-slate-900/95 px-4 py-3 text-sm font-medium text-emerald-300 shadow-2xl">
+    <i data-lucide="check-circle-2" class="h-4 w-4 text-emerald-400"></i>
+    <span id="toastMsg">Copied to clipboard</span>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <a href="#top" class="flex items-center gap-2.5 text-white font-bold tracking-tight">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-sky-400 to-emerald-400 text-slate-950 font-extrabold text-sm">TS</span>
+        <span class="text-base sm:text-lg">Tech SEO Auditor</span>
+        <span class="rounded-full border border-sky-400/30 bg-sky-500/10 px-2 py-0.5 text-[11px] font-semibold text-sky-300">v5.0 Enterprise</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#demo" class="hover:text-white transition">Live Demo</a>
+        <a href="#features" class="hover:text-white transition">Capabilities</a>
+        <a href="#cli-mcp" class="hover:text-white transition">CLI &amp; MCP</a>
+        <a href="#compare" class="hover:text-white transition">Compare</a>
+        <a href="#pricing" class="hover:text-white transition">Tiers</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="openDeployModalBtn" type="button" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-200 hover:border-sky-400/60 hover:text-white transition">
+          Host on GitHub Pages
+        </button>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle menu" class="md:hidden rounded-lg border border-slate-800 p-1.5 text-slate-300 hover:text-white">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobileNav" class="hidden border-t border-slate-800 bg-slate-950 px-4 py-3 md:hidden">
+      <div class="flex flex-col gap-2.5 text-sm font-medium text-slate-300">
+        <a href="#demo" class="mobile-nav-link py-1 hover:text-white">Live Demo</a>
+        <a href="#features" class="mobile-nav-link py-1 hover:text-white">Capabilities</a>
+        <a href="#cli-mcp" class="mobile-nav-link py-1 hover:text-white">CLI &amp; MCP</a>
+        <a href="#compare" class="mobile-nav-link py-1 hover:text-white">Compare</a>
+        <a href="#pricing" class="mobile-nav-link py-1 hover:text-white">Tiers</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero-glow relative border-b border-slate-800/70">
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <div class="mx-auto max-w-3xl text-center">
+        <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-300">
+          <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Desktop (Win / macOS / Linux) · CLI · Cloud Worker API · 8-Tool MCP Server
+        </div>
+        <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl leading-tight">
+          Enterprise Technical SEO,<br />
+          <span class="bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400 bg-clip-text text-transparent">Built on Primary Web Standards.</span>
+        </h1>
+        <p class="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed">
+          Crawl up to 1,000,000 URLs with SQLite cursor streaming, HTTP/2 &amp; HTTPS proxy tunneling, Playwright SPA visual diffs, AI-bot server log analysis, neural cannibalization detection, and 1-click Jira, Linear, GitHub &amp; BigQuery exports.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a href="#demo" class="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-sky-500/25 hover:bg-sky-400 transition">
+            <i data-lucide="play" class="h-4 w-4"></i> Explore Interactive Demo
+          </a>
+          <a href="#cli-mcp" class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-5 py-3 text-sm font-semibold text-white hover:border-slate-500 transition">
+            <i data-lucide="terminal" class="h-4 w-4 text-emerald-400"></i> Build CLI / MCP Command
+          </a>
+        </div>
+      </div>
+
+      <!-- Verified Benchmark Strip -->
+      <div class="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-5">
+        <div class="glass-card rounded-xl p-4 text-center">
+          <div class="text-2xl sm:text-3xl font-extrabold text-sky-400">900.9</div>
+          <div class="mt-1 text-xs font-medium text-slate-400">URLs / sec Benchmark</div>
+        </div>
+        <div class="glass-card rounded-xl p-4 text-center">
+          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">46.8 MB</div>
+          <div class="mt-1 text-xs font-medium text-slate-400">Peak RSS Footprint</div>
+        </div>
+        <div class="glass-card rounded-xl p-4 text-center">
+          <div class="text-2xl sm:text-3xl font-extrabold text-white">67 / 67</div>
+          <div class="mt-1 text-xs font-medium text-slate-400">Automated Checks Passing</div>
+        </div>
+        <div class="glass-card rounded-xl p-4 text-center">
+          <div class="text-2xl sm:text-3xl font-extrabold text-violet-400">8 Tools</div>
+          <div class="mt-1 text-xs font-medium text-slate-400">Native MCP AI Server</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Dashboard Showcase -->
+  <section id="demo" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-6">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Interactive Workspace Preview</span>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-white">Experience the v5.0 Desktop &amp; Cloud Engine</h2>
+      </div>
+      <div class="flex items-center gap-2">
+        <label for="sampleSiteSelect" class="text-xs font-medium text-slate-400">Sample Crawl:</label>
+        <select id="sampleSiteSelect" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs sm:text-sm text-white focus:border-sky-400 focus:outline-none">
+          <option value="ecommerce">shop.acme-enterprise.io (12,480 URLs)</option>
+          <option value="saas">app.cloudmetrics.dev (React SPA · 1,840 URLs)</option>
+          <option value="publisher">news.globaldaily.org (84,200 URLs)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Mock App Window -->
+    <div class="glass-card overflow-hidden rounded-2xl shadow-2xl">
+      <!-- Window Chrome + Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-slate-950/90 px-4 py-3">
+        <div class="flex items-center gap-2">
+          <span class="h-3 w-3 rounded-full bg-rose-500/80"></span>
+          <span class="h-3 w-3 rounded-full bg-amber-500/80"></span>
+          <span class="h-3 w-3 rounded-full bg-emerald-500/80"></span>
+          <span id="demoUrlBadge" class="ml-2 rounded bg-slate-900 px-2.5 py-0.5 font-mono text-xs text-slate-300">https://shop.acme-enterprise.io</span>
+        </div>
+        <div class="flex flex-wrap gap-1.5" role="tablist">
+          <button type="button" data-demo-tab="overview" class="demo-tab rounded-lg bg-sky-500/20 border border-sky-400/40 px-3 py-1.5 text-xs font-semibold text-sky-300">Health &amp; Fix First</button>
+          <button type="button" data-demo-tab="explorer" class="demo-tab rounded-lg border border-transparent px-3 py-1.5 text-xs font-medium text-slate-400 hover:text-white">SQLite Explorer &amp; Diff</button>
+          <button type="button" data-demo-tab="logs" class="demo-tab rounded-lg border border-transparent px-3 py-1.5 text-xs font-medium text-slate-400 hover:text-white">Log Analyzer (AI Bots)</button>
+          <button type="button" data-demo-tab="trends" class="demo-tab rounded-lg border border-transparent px-3 py-1.5 text-xs font-medium text-slate-400 hover:text-white">Projects &amp; Trends</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: Health Score & Fix First Playbook -->
+      <div id="demo-panel-overview" class="demo-panel p-5 sm:p-6">
+        <div class="grid gap-6 lg:grid-cols-12">
+          <div class="lg:col-span-4 flex flex-col items-center justify-center rounded-xl border border-slate-800 bg-slate-900/60 p-6">
+            <div id="healthRingWrap" class="mb-3"></div>
+            <div id="healthGradeLabel" class="text-sm font-semibold text-slate-200">SEO Health Score</div>
+            <div id="issueSummaryBadges" class="mt-3 flex flex-wrap justify-center gap-2 text-xs font-semibold"></div>
+            <div id="pillarBars" class="mt-5 w-full space-y-2.5"></div>
+          </div>
+          <div class="lg:col-span-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-300">Prioritized "Fix First" Playbook</h3>
+                <span class="text-xs text-slate-400">1-Click Tracker Sync</span>
+              </div>
+              <div id="remediationList" class="space-y-3"></div>
+            </div>
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/60 px-4 py-3 text-xs text-slate-400">
+              <span>Export Ready: <strong class="text-slate-200">Native PDF · SARIF 2.1.0 · BigQuery/Snowflake NDJSON · Looker Studio</strong></span>
+              <button id="demoExportWarehouseBtn" type="button" class="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 font-semibold text-emerald-300 hover:bg-emerald-500/20 transition">
+                Preview Warehouse DDL
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: SQLite Cursor URL Explorer & Visual Diff Inspector -->
+      <div id="demo-panel-explorer" class="demo-panel hidden p-5 sm:p-6">
+        <div class="mb-4 flex flex-wrap items-center gap-3">
+          <input id="explorerSearch" type="text" placeholder="Filter URLs via SQLite cursor..." class="w-full sm:w-72 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none" />
+          <select id="explorerStatusFilter" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs sm:text-sm text-white focus:border-sky-400 focus:outline-none">
+            <option value="">All Status Codes</option>
+            <option value="200">200 OK</option>
+            <option value="301">301 Redirect</option>
+            <option value="404">404 Not Found</option>
+          </select>
+          <span id="explorerCountBadge" class="ml-auto text-xs text-slate-400">Click any URL to inspect timings &amp; Raw-vs-Rendered HTML Diff</span>
+        </div>
+        <div class="grid gap-5 lg:grid-cols-12">
+          <div class="lg:col-span-7 overflow-x-auto rounded-xl border border-slate-800">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-900/90 text-slate-400 uppercase">
+                <tr>
+                  <th class="px-3 py-2.5">URL</th>
+                  <th class="px-2 py-2.5">Status</th>
+                  <th class="px-2 py-2.5">PageRank</th>
+                  <th class="px-2 py-2.5">TTFB</th>
+                  <th class="px-2 py-2.5">Proto</th>
+                </tr>
+              </thead>
+              <tbody id="explorerTableBody" class="divide-y divide-slate-800/80 bg-slate-950/50"></tbody>
+            </table>
+          </div>
+          <div id="urlInspectorPanel" class="lg:col-span-5 rounded-xl border border-slate-800 bg-slate-900/70 p-4 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Server Log Analyzer -->
+      <div id="demo-panel-logs" class="demo-panel hidden p-5 sm:p-6">
+        <div class="grid gap-5 md:grid-cols-2">
+          <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+            <h3 class="text-sm font-semibold text-white mb-3">Search &amp; AI Crawler Hit Distribution</h3>
+            <div id="logBotBars" class="space-y-3"></div>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+            <h3 class="text-sm font-semibold text-white mb-3">Cross-Referenced Crawl Budget Findings</h3>
+            <div id="logFindings" class="space-y-2.5 text-xs"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: Historical Projects & Trends -->
+      <div id="demo-panel-trends" class="demo-panel hidden p-5 sm:p-6">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-semibold text-white">Historical Multi-Crawl Trend Workspace</h3>
+            <p class="text-xs text-slate-400">Tracks Health Score (blue) and P0 Critical Issues (red dashed) across scheduled crawls.</p>
+          </div>
+          <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-300">MCP Tool: get_project_trends</span>
+        </div>
+        <div id="trendChartContainer" class="rounded-xl border border-slate-800 bg-slate-950/80 p-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Complete v5.0 Capabilities Matrix -->
+  <section id="features" class="border-y border-slate-800/70 bg-slate-950/50 py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-8">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Complete Feature Set</span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-white">Everything Built Into v5.0 Enterprise</h2>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="featureFilters">
+          <button type="button" data-filter="all" class="feat-filter rounded-lg bg-sky-500 text-slate-950 px-3 py-1.5 text-xs font-semibold">All (12)</button>
+          <button type="button" data-filter="scale" class="feat-filter rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white">Scale &amp; Network</button>
+          <button type="button" data-filter="seo" class="feat-filter rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white">SEO &amp; NLP</button>
+          <button type="button" data-filter="enterprise" class="feat-filter rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white">Cloud &amp; Enterprise</button>
+        </div>
+      </div>
+      <div id="featuresGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </div>
+  </section>
+
+  <!-- Interactive CLI, Docker & 8-Tool MCP Builder -->
+  <section id="cli-mcp" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="mb-8">
+      <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Developer, CI/CD &amp; AI Agent Ready</span>
+      <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-white">Interactive CLI Builder, Cloud Worker &amp; 8-Tool MCP Server</h2>
+    </div>
+
+    <div class="grid gap-6 lg:grid-cols-12">
+      <!-- Left: Interactive Controls -->
+      <div class="glass-card rounded-2xl p-5 lg:col-span-5 space-y-4">
+        <div class="flex gap-1.5 border-b border-slate-800 pb-3">
+          <button type="button" data-cmd-mode="cli" class="cmd-mode-btn rounded-lg bg-sky-500/20 border border-sky-400/40 px-3 py-1.5 text-xs font-semibold text-sky-300">Headless CLI</button>
+          <button type="button" data-cmd-mode="docker" class="cmd-mode-btn rounded-lg border border-transparent px-3 py-1.5 text-xs font-medium text-slate-400 hover:text-white">Cloud Docker</button>
+          <button type="button" data-cmd-mode="mcp" class="cmd-mode-btn rounded-lg border border-transparent px-3 py-1.5 text-xs font-medium text-slate-400 hover:text-white">8-Tool MCP</button>
+        </div>
+
+        <div id="cliOptionsPanel" class="space-y-3">
+          <div>
+            <label for="cliTargetUrl" class="block text-xs font-medium text-slate-400 mb-1">Target URL</label>
+            <input id="cliTargetUrl" type="text" value="https://example.com" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 font-mono text-xs text-white focus:border-sky-400 focus:outline-none" />
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs text-slate-300">
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="cli-flag accent-sky-400" value="--http2" checked /> HTTP/2 Multiplexing</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="cli-flag accent-sky-400" value="--js" /> Playwright JS Render</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="cli-flag accent-sky-400" value="--cannibalization" checked /> LSH Cannibalization</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="cli-flag accent-sky-400" value="--readability" /> Readability Score</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="cli-flag accent-sky-400" value="--check-external" /> External Broken Links</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="cli-flag accent-sky-400" value="--check-assets" /> Asset &amp; CLS Audit</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="cli-flag accent-sky-400" value="--stream-export" checked /> Streaming CSV/SARIF</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="cli-flag accent-sky-400" value="--warehouse-export" checked /> BigQuery/Snowflake</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="cli-flag accent-sky-400" value="--record-workspace" checked /> Track Trends</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="cli-flag accent-sky-400" value="--fail-on-p0 --min-health-score 80" checked /> CI/CD Quality Gate</label>
+          </div>
+        </div>
+
+        <div id="dockerInfoPanel" class="hidden space-y-2 text-xs text-slate-300 leading-relaxed">
+          <p>Deploy the <strong class="text-white">Cloud Crawl Worker REST API</strong> and <strong class="text-white">Stripe/LemonSqueezy License Webhook Server</strong> with persistent SQLite volumes in one command.</p>
+          <ul class="list-disc pl-4 space-y-1 text-slate-400">
+            <li><code class="text-sky-300">POST /api/crawls</code> — async remote crawl jobs</li>
+            <li><code class="text-sky-300">GET /api/crawls/:id/pages</code> — paginated SQLite API</li>
+            <li><code class="text-sky-300">POST /webhooks/stripe</code> — HMAC-verified Ed25519 keygen</li>
+          </ul>
+        </div>
+
+        <div id="mcpInfoPanel" class="hidden space-y-2 text-xs text-slate-300">
+          <p>Connect Claude Desktop, Cursor, or any MCP client directly to your local crawls with <strong class="text-white">8 native tools</strong>:</p>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <span class="rounded bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-sky-300">run_site_audit</span>
+            <span class="rounded bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-sky-300">inspect_saved_crawl</span>
+            <span class="rounded bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-sky-300">get_remediation_plan</span>
+            <span class="rounded bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-sky-300">check_quality_gate</span>
+            <span class="rounded bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-sky-300">compare_crawls</span>
+            <span class="rounded bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-sky-300">generate_sitemap</span>
+            <span class="rounded bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-sky-300">analyze_server_logs</span>
+            <span class="rounded bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-emerald-300">get_project_trends</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live Code Output -->
+      <div class="glass-card rounded-2xl p-5 lg:col-span-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span id="cmdOutputTitle" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Generated CLI Command</span>
+            <button id="copyCmdBtn" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1 text-xs font-semibold text-slate-200 hover:border-sky-400 hover:text-white transition">
+              <i data-lucide="copy" class="h-3.5 w-3.5"></i> Copy
+            </button>
+          </div>
+          <pre id="cmdOutputPre" class="code-scroll overflow-x-auto rounded-xl border border-slate-800 bg-slate-950 p-4 font-mono text-xs sm:text-sm text-emerald-300 leading-relaxed"></pre>
+        </div>
+        <div class="mt-4 grid grid-cols-3 gap-2 text-center text-[11px] text-slate-400">
+          <div class="rounded-lg border border-slate-800/80 bg-slate-900/50 py-2">Node.js 20 LTS</div>
+          <div class="rounded-lg border border-slate-800/80 bg-slate-900/50 py-2">Zero Mandatory Cloud Lock-In</div>
+          <div class="rounded-lg border border-slate-800/80 bg-slate-900/50 py-2">RFC &amp; W3C Standards</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Competitive Comparison Table -->
+  <section id="compare" class="border-y border-slate-800/70 bg-slate-950/50 py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Honest Competitive Positioning</span>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-white">How Tech SEO Auditor v5.0 Compares</h2>
+      </div>
+      <div class="overflow-x-auto rounded-2xl border border-slate-800">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead class="bg-slate-900 text-slate-300">
+            <tr>
+              <th class="px-4 py-3.5 font-semibold">Capability</th>
+              <th class="px-4 py-3.5 font-bold text-sky-400">Tech SEO Auditor v5.0</th>
+              <th class="px-4 py-3.5 font-semibold">Screaming Frog</th>
+              <th class="px-4 py-3.5 font-semibold">Sitebulb</th>
+              <th class="px-4 py-3.5 font-semibold">Lumar / Cloud</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800 bg-slate-950/70 text-slate-300">
+            <tr>
+              <td class="px-4 py-3 font-medium text-white">SQLite 1M Streaming + Cursor UI</td>
+              <td class="px-4 py-3 text-emerald-400 font-semibold">Built-in + Streaming CSV/SARIF</td>
+              <td class="px-4 py-3">Database Mode</td>
+              <td class="px-4 py-3">Local DB</td>
+              <td class="px-4 py-3">Cloud DB</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-medium text-white">Server Log Analyzer (Search + AI Bots)</td>
+              <td class="px-4 py-3 text-emerald-400 font-semibold">Built-in (Nginx &amp; Cloudflare)</td>
+              <td class="px-4 py-3">Separate Paid Tool</td>
+              <td class="px-4 py-3">No</td>
+              <td class="px-4 py-3">Enterprise Add-on</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-medium text-white">Native MCP Server for AI Agents</td>
+              <td class="px-4 py-3 text-emerald-400 font-semibold">8 Native MCP Tools</td>
+              <td class="px-4 py-3">No</td>
+              <td class="px-4 py-3">No</td>
+              <td class="px-4 py-3">No</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-medium text-white">CI/CD Quality Gates &amp; SARIF 2.1.0</td>
+              <td class="px-4 py-3 text-emerald-400 font-semibold">Native CLI + GitHub Action</td>
+              <td class="px-4 py-3">CLI (Manual Scripting)</td>
+              <td class="px-4 py-3">No</td>
+              <td class="px-4 py-3">Protect Add-on</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-medium text-white">BigQuery / Snowflake &amp; Jira / Linear</td>
+              <td class="px-4 py-3 text-emerald-400 font-semibold">NDJSON + DDL &amp; 1-Click Push</td>
+              <td class="px-4 py-3">BigQuery Connector</td>
+              <td class="px-4 py-3">Looker / Sheets</td>
+              <td class="px-4 py-3">Enterprise Tier</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-medium text-white">Self-Hosted Cloud Worker + Offline Ed25519</td>
+              <td class="px-4 py-3 text-emerald-400 font-semibold">Included (Docker Compose)</td>
+              <td class="px-4 py-3">Desktop Only</td>
+              <td class="px-4 py-3">Cloud Subscription</td>
+              <td class="px-4 py-3">SaaS Only</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Commercial Tiers -->
+  <section id="pricing" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="flex flex-col items-center text-center mb-10">
+      <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Ed25519 Offline License Tiers</span>
+      <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-white">Built-In Entitlement Engine for Commercial Launch</h2>
+      <div class="mt-4 inline-flex items-center rounded-xl border border-slate-800 bg-slate-900 p-1 text-xs font-semibold">
+        <button id="billingMonthlyBtn" type="button" class="rounded-lg bg-sky-500 px-3.5 py-1.5 text-slate-950">Monthly</button>
+        <button id="billingAnnualBtn" type="button" class="rounded-lg px-3.5 py-1.5 text-slate-400 hover:text-white">Annual (Save 20%)</button>
+      </div>
+    </div>
+    <div id="pricingGrid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-10">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8 text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="flex h-6 w-6 items-center justify-center rounded bg-gradient-to-br from-sky-400 to-emerald-400 text-slate-950 font-extrabold text-[11px]">TS</span>
+        <span class="font-semibold text-slate-200">Tech SEO Auditor v5.0 Production Enterprise</span>
+      </div>
+      <div>Built on RFC 9110, RFC 9309, RFC 8446, WHATWG HTML, Schema.org &amp; W3C WCAG 2.2.</div>
+    </div>
+  </footer>
+
+  <!-- GitHub Pages Deploy Guide Modal -->
+  <div id="deployModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
+    <div class="glass-card w-full max-w-lg rounded-2xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-white">Deploy to GitHub Pages in 60 Seconds</h3>
+        <button id="closeDeployModalBtn" type="button" aria-label="Close modal" class="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <ol class="space-y-3 text-sm text-slate-300 list-decimal pl-5">
+        <li>Save this file as <code class="rounded bg-slate-800 px-1.5 py-0.5 text-sky-300">index.html</code> in your GitHub repository root (or inside <code class="rounded bg-slate-800 px-1.5 py-0.5 text-sky-300">/docs</code>).</li>
+        <li>Commit &amp; push to your <code class="rounded bg-slate-800 px-1.5 py-0.5 text-emerald-300">main</code> branch.</li>
+        <li>Open <strong>Settings → Pages → Build and deployment</strong>, select <strong>Deploy from a branch</strong> → <code class="rounded bg-slate-800 px-1.5 py-0.5 text-emerald-300">main</code> / <code class="rounded bg-slate-800 px-1.5 py-0.5 text-emerald-300">/(root)</code>, and click <strong>Save</strong>.</li>
+      </ol>
+      <p class="mt-4 rounded-lg border border-slate-800 bg-slate-900/80 p-3 text-xs text-slate-400">
+        Zero build step, zero npm dependencies, 100% single-file static HTML ready for custom domains and HTTPS.
+      </p>
+      <div class="mt-5 flex justify-end">
+        <button id="doneDeployModalBtn" type="button" class="rounded-lg bg-sky-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-sky-400 transition">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Warehouse DDL Preview Modal -->
+  <div id="ddlModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
+    <div class="glass-card w-full max-w-2xl rounded-2xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-bold text-white">Auto-Generated Snowflake DDL &amp; BigQuery NDJSON</h3>
+        <button id="closeDdlModalBtn" type="button" aria-label="Close DDL modal" class="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <pre class="code-scroll max-h-72 overflow-auto rounded-xl border border-slate-800 bg-slate-950 p-4 font-mono text-xs text-sky-300">CREATE TABLE IF NOT EXISTS SEO_AUDIT_PAGES (
+  CRAWL_ID VARCHAR NOT NULL,
+  CRAWLED_AT TIMESTAMP_TZ NOT NULL,
+  URL VARCHAR NOT NULL,
+  STATUS_CODE INTEGER,
+  INDEXABLE BOOLEAN,
+  INTERNAL_PAGERANK FLOAT,
+  INLINK_COUNT INTEGER,
+  CLICK_DEPTH INTEGER,
+  TTFB_MS INTEGER,
+  HTTP_VERSION VARCHAR
+);
+-- Streamed line-by-line via warehouse-pages.ndjson (constant RAM up to 1M rows)</pre>
+      <div class="mt-4 flex justify-end">
+        <button id="doneDdlModalBtn" type="button" class="rounded-lg bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-emerald-400 transition">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Grounded Showcase Data ---
+    const SAMPLE_CRAWLS = {
+      ecommerce: {
+        domain: 'https://shop.acme-enterprise.io',
+        score: 84, grade: 'B', p0: 2, p1: 18, p2: 47,
+        pillars: [
+          { name: 'Technical & HTTP/2', val: 92 },
+          { name: 'Indexability & Traps', val: 78 },
+          { name: 'Content & Cannibalization', val: 81 },
+          { name: 'Performance & CWV', val: 86 },
+          { name: 'WCAG 2.2 Accessibility', val: 89 },
+          { name: 'TLS & Security', val: 95 }
+        ],
+        remediation: [
+          { sev: 'P0', id: 'JS_INJECTED_NOINDEX', title: 'Client-side JS injected noindex on /checkout-promo', count: 14, fix: 'Remove dynamic robots meta mutation in React hydration bundle.' },
+          { sev: 'P1', id: 'FACETED_CRAWL_TRAP', title: 'Faceted URL crawl trap on /catalog (?color=&sort=&size=)', count: 412, fix: 'Disallow parameter combinations in robots.txt or canonicalize to category root.' },
+          { sev: 'P1', id: 'KEYWORD_CANNIBALIZATION', title: 'High semantic overlap (91.4%) between /running-shoes & /best-running-shoes', count: 6, fix: 'Consolidate competing intent via 301 redirect or differentiate H1/copy.' }
+        ],
+        urls: [
+          { url: 'https://shop.acme-enterprise.io/', status: 200, pr: 100, ttfb: 48, proto: 'HTTP/2', dns: 8, tcp: 11, tls: 14, tlsExp: 74, diff: ['+ <section id="hydrated-deals">Flash Deals</section>', '+ <a href="/sale">Spring Sale</a>', '- <div class="skeleton-loader"></div>'] },
+          { url: 'https://shop.acme-enterprise.io/catalog?sort=price&color=blue', status: 200, pr: 18.4, ttfb: 142, proto: 'HTTP/2', dns: 4, tcp: 9, tls: 12, tlsExp: 74, diff: ['+ <meta name="robots" content="noindex">', '- <link rel="canonical" href="/catalog">'] },
+          { url: 'https://shop.acme-enterprise.io/old-winter-jacket', status: 301, pr: 12.1, ttfb: 31, proto: 'HTTP/2', dns: 3, tcp: 7, tls: 10, tlsExp: 74, diff: [] },
+          { url: 'https://shop.acme-enterprise.io/discontinued-sku-992', status: 404, pr: 4.2, ttfb: 65, proto: 'HTTP/2', dns: 3, tcp: 8, tls: 11, tlsExp: 74, diff: [] }
+        ],
+        bots: [
+          { name: 'Googlebot (Mobile)', hits: 48200, pct: 52, color: 'bg-sky-400' },
+          { name: 'GPTBot (OpenAI)', hits: 19400, pct: 21, color: 'bg-emerald-400' },
+          { name: 'ClaudeBot (Anthropic)', hits: 12100, pct: 13, color: 'bg-violet-400' },
+          { name: 'Bingbot & Applebot', hits: 8600, pct: 9, color: 'bg-amber-400' },
+          { name: 'PerplexityBot', hits: 4500, pct: 5, color: 'bg-rose-400' }
+        ],
+        logFindings: [
+          { label: 'Crawl Budget Waste', tone: 'text-rose-300', desc: '24.6% of Googlebot hits hit parameterized 404/301 URLs under /catalog?sort=.' },
+          { label: 'Unvisited Indexable Pages', tone: 'text-amber-300', desc: '186 high-margin product pages received 0 Googlebot hits in the last 30 days.' },
+          { label: 'AI Crawler Share', tone: 'text-emerald-300', desc: 'AI bots account for 39% of total bot bandwidth; verify robots.txt policy.' }
+        ],
+        trends: [
+          { label: 'Jul', score: 66, p0: 9 }, { label: 'Aug', score: 71, p0: 6 },
+          { label: 'Sep', score: 75, p0: 4 }, { label: 'Oct', score: 79, p0: 3 },
+          { label: 'Nov', score: 82, p0: 2 }, { label: 'Dec', score: 84, p0: 2 }
+        ]
+      },
+      saas: {
+        domain: 'https://app.cloudmetrics.dev',
+        score: 93, grade: 'A', p0: 0, p1: 5, p2: 14,
+        pillars: [
+          { name: 'Technical & HTTP/2', val: 98 },
+          { name: 'Indexability & Traps', val: 94 },
+          { name: 'Content & Cannibalization', val: 90 },
+          { name: 'Performance & CWV', val: 91 },
+          { name: 'WCAG 2.2 Accessibility', val: 92 },
+          { name: 'TLS & Security', val: 97 }
+        ],
+        remediation: [
+          { sev: 'P1', id: 'JS_CLIENT_ONLY_CONTENT', title: 'Primary pricing table rendered exclusively via client-side JS', count: 3, fix: 'Enable SSR or static pre-rendering for /pricing and /features.' },
+          { sev: 'P1', id: 'MISSING_HTTP_COMPRESSION', title: 'Uncompressed HTML > 50 KB on /docs/api-reference', count: 2, fix: 'Enable Brotli (br) or gzip compression at CDN edge.' },
+          { sev: 'P2', id: 'TLS_CERT_EXPIRING_SOON', title: 'Staging subdomain TLS cert expires in 19 days', count: 1, fix: 'Verify automated ACME renewal cron on edge ingress.' }
+        ],
+        urls: [
+          { url: 'https://app.cloudmetrics.dev/', status: 200, pr: 100, ttfb: 29, proto: 'HTTP/2', dns: 5, tcp: 7, tls: 9, tlsExp: 112, diff: ['+ <nav aria-label="Primary">Docs | Pricing</nav>', '- <div id="root"></div>'] },
+          { url: 'https://app.cloudmetrics.dev/pricing', status: 200, pr: 76.5, ttfb: 38, proto: 'HTTP/2', dns: 4, tcp: 6, tls: 8, tlsExp: 112, diff: ['+ <table class="pricing-grid">Pro $49/mo</table>'] },
+          { url: 'https://app.cloudmetrics.dev/docs/api-reference', status: 200, pr: 64.2, ttfb: 112, proto: 'HTTP/2', dns: 4, tcp: 8, tls: 10, tlsExp: 19, diff: [] }
+        ],
+        bots: [
+          { name: 'Googlebot (Mobile)', hits: 14200, pct: 48, color: 'bg-sky-400' },
+          { name: 'ClaudeBot (Anthropic)', hits: 6800, pct: 23, color: 'bg-violet-400' },
+          { name: 'GPTBot (OpenAI)', hits: 5100, pct: 17, color: 'bg-emerald-400' },
+          { name: 'PerplexityBot', hits: 3500, pct: 12, color: 'bg-rose-400' }
+        ],
+        logFindings: [
+          { label: 'Zero P0 Bot Errors', tone: 'text-emerald-300', desc: '99.4% of Googlebot requests returned HTTP 200 OK.' },
+          { label: 'Docs Heavily Indexed by AI', tone: 'text-sky-300', desc: '/docs/* receives 52% of all AI crawler traffic (ClaudeBot + GPTBot).' }
+        ],
+        trends: [
+          { label: 'Jul', score: 81, p0: 3 }, { label: 'Aug', score: 85, p0: 2 },
+          { label: 'Sep', score: 88, p0: 1 }, { label: 'Oct', score: 90, p0: 0 },
+          { label: 'Nov', score: 91, p0: 0 }, { label: 'Dec', score: 93, p0: 0 }
+        ]
+      },
+      publisher: {
+        domain: 'https://news.globaldaily.org',
+        score: 71, grade: 'C', p0: 7, p1: 42, p2: 119,
+        pillars: [
+          { name: 'Technical & HTTP/2', val: 76 },
+          { name: 'Indexability & Traps', val: 68 },
+          { name: 'Content & Cannibalization', val: 65 },
+          { name: 'Performance & CWV', val: 72 },
+          { name: 'WCAG 2.2 Accessibility', val: 74 },
+          { name: 'TLS & Security', val: 88 }
+        ],
+        remediation: [
+          { sev: 'P0', id: 'BROKEN_CANONICAL_CHAIN', title: 'Archive pagination canonicals pointing to 404 URLs', count: 84, fix: 'Point paginated rel="canonical" to self-referencing archive pages.' },
+          { sev: 'P1', id: 'DUPLICATE_SIMHASH', title: 'Near-duplicate syndicated wire stories across 3 sections', count: 142, fix: 'Add cross-domain canonical or noindex on syndicated reprints.' },
+          { sev: 'P1', id: 'ORPHAN_INDEXABLE_URL', title: 'High-value evergreen guides with 0 internal inlinks', count: 59, fix: 'Use Link Opportunities engine to link from high-PageRank hub articles.' }
+        ],
+        urls: [
+          { url: 'https://news.globaldaily.org/', status: 200, pr: 100, ttfb: 82, proto: 'HTTP/2', dns: 9, tcp: 14, tls: 19, tlsExp: 45, diff: ['+ <div class="live-ticker">Breaking News</div>'] },
+          { url: 'https://news.globaldaily.org/archive/page/14', status: 404, pr: 9.8, ttfb: 94, proto: 'HTTP/1.1', dns: 6, tcp: 12, tls: 17, tlsExp: 45, diff: [] },
+          { url: 'https://news.globaldaily.org/world/climate-summit', status: 200, pr: 44.3, ttfb: 115, proto: 'HTTP/2', dns: 6, tcp: 11, tls: 16, tlsExp: 45, diff: ['+ <script type="application/ld+json">NewsArticle<\/script>'] }
+        ],
+        bots: [
+          { name: 'Googlebot (News + Mobile)', hits: 192000, pct: 61, color: 'bg-sky-400' },
+          { name: 'GPTBot (OpenAI)', hits: 54000, pct: 17, color: 'bg-emerald-400' },
+          { name: 'Applebot', hits: 38000, pct: 12, color: 'bg-amber-400' },
+          { name: 'PerplexityBot', hits: 31000, pct: 10, color: 'bg-rose-400' }
+        ],
+        logFindings: [
+          { label: 'Severe Archive Waste', tone: 'text-rose-300', desc: '31.2% of Googlebot hits wasted on /archive/page/* 404s.' },
+          { label: 'Missing Compression', tone: 'text-amber-300', desc: '14 long-form stories exceed 180 KB uncompressed HTML.' }
+        ],
+        trends: [
+          { label: 'Jul', score: 62, p0: 14 }, { label: 'Aug', score: 64, p0: 12 },
+          { label: 'Sep', score: 65, p0: 11 }, { label: 'Oct', score: 68, p0: 9 },
+          { label: 'Nov', score: 70, p0: 8 }, { label: 'Dec', score: 71, p0: 7 }
+        ]
+      }
+    };
+
+    const FEATURES = [
+      { cat: 'scale', icon: 'database', title: '1M-URL SQLite Streaming & Cursor UI', desc: 'Chunked SQLite cursors, Float64Array streaming PageRank, constant-RAM CSV/SARIF writers, and capped 500-row Electron IPC pagination.' },
+      { cat: 'scale', icon: 'globe', title: 'HTTP/2, Proxy CONNECT & TLS Inspector', desc: 'undici HTTP/2 multiplexing, HTTP/HTTPS CONNECT proxy pool rotation, DNS/TCP/TLS/TTFB timings, and per-host TLS expiry checks.' },
+      { cat: 'scale', icon: 'layers', title: 'Near-O(N) LSH Duplicate & Cannibalization', desc: '4-band 16-bit SimHash near-duplicates + multi-band random hyperplane LSH for 50k–100k+ keyword cannibalization.' },
+      { cat: 'seo', icon: 'brain-circuit', title: 'Neural Embeddings & Multi-Language NLP', desc: 'Pluggable ONNX (all-MiniLM-L6-v2), OpenAI, Gemini, or multilingual dense fallback + nspell/Hunspell & LanguageTool.' },
+      { cat: 'seo', icon: 'file-search', title: 'Server Log Analyzer (Search + AI Bots)', desc: 'Parses Apache/Nginx & Cloudflare JSONL logs for Googlebot, Bingbot, GPTBot, ClaudeBot & PerplexityBot to flag crawl waste.' },
+      { cat: 'seo', icon: 'git-fork', title: 'Internal PageRank & Link Opportunities', desc: 'Iterative power-method PageRank (0–100) pairing high-authority donors with low-inlink/orphan targets in the same topic cluster.' },
+      { cat: 'seo', icon: 'monitor-smartphone', title: 'Playwright Visual Diff & WAF Stealth', desc: 'Full SPA JS crawling with RenderSemaphore, disk-saved Desktop/Mobile screenshots, color-coded HTML diff, and stealth mode.' },
+      { cat: 'seo', icon: 'shield-check', title: 'Rich Results Schema, WCAG 2.2 & CWV', desc: 'Deep nested JSON-LD & RDFa validator, axe-core WCAG 2.2, Lighthouse CWV, mobile usability, readability, and crawl trap detection.' },
+      { cat: 'enterprise', icon: 'cloud', title: 'Cloud Crawl Worker REST API', desc: 'Deployable Node + Docker Compose team API (POST /api/crawls, paginated SQLite endpoints, Bearer API-key auth) for remote crawls.' },
+      { cat: 'enterprise', icon: 'workflow', title: 'Jira, Linear, GitHub & BigQuery/Snowflake', desc: '1-click remediation tickets to Jira/Linear/GitHub, streaming BigQuery/Snowflake NDJSON + DDL, and Google OAuth2 PKCE login.' },
+      { cat: 'enterprise', icon: 'link-2', title: 'DataForSEO & Majestic Off-Page API', desc: 'Enriches crawled URLs with Referring Domains, Backlinks, Trust Flow, Citation Flow, and Spam Score.' },
+      { cat: 'enterprise', icon: 'key-round', title: 'Ed25519 Licensing & Stripe/LemonSqueezy', desc: 'Offline Ed25519 key verification, HMAC-verified Stripe/LemonSqueezy webhook keygen, Authenticode/Notarization CI & auto-updates.' }
+    ];
+
+    const PRICING_TIERS = [
+      { name: 'Free', monthly: 0, annual: 0, limit: '500 URLs / crawl', highlight: false, perks: ['Full RFC technical checks & WCAG 2.2', 'HTML, CSV & SARIF 2.1.0 reports', '8-Tool Local MCP Server', 'CLI & Desktop UI'] },
+      { name: 'Pro', monthly: 29, annual: 23, limit: '100,000 URLs / crawl', highlight: false, perks: ['Everything in Free + White-Label PDF', 'Server Log Analyzer (Search + AI Bots)', 'Neural Embeddings & Cannibalization', 'Jira, Linear & GitHub 1-Click Sync'] },
+      { name: 'Agency', monthly: 79, annual: 63, limit: '500,000 URLs / crawl', highlight: true, perks: ['Everything in Pro + 5 Seats', 'BigQuery & Snowflake Streaming Export', 'DataForSEO / Majestic Off-Page API', 'Historical Multi-Crawl Projects Workspace'] },
+      { name: 'Enterprise', monthly: 199, annual: 159, limit: '1,000,000 URLs / crawl', highlight: false, perks: ['Everything in Agency + Unlimited Seats', 'Self-Hosted Cloud Worker REST API', 'HTTP/2 + HTTPS Proxy Pool Rotation', 'Custom Signed Installers & Priority SLA'] }
+    ];
+
+    // --- State ---
+    let currentSiteKey = 'ecommerce';
+    let currentDemoTab = 'overview';
+    let selectedUrlIndex = 0;
+    let currentCmdMode = 'cli';
+    let isAnnual = false;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      t.classList.remove('hidden');
+      t.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 2600);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard!')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Copied to clipboard!'); } catch {}
+      document.body.removeChild(ta);
+    }
+
+    function renderHealthRing(score, grade) {
+      const r = 46, c = 2 * Math.PI * r, off = c - (score / 100) * c;
+      const stroke = score >= 85 ? '#34d399' : score >= 70 ? '#38bdf8' : '#fbbf24';
+      return `<svg width="124" height="124" viewBox="0 0 124 124">
+        <circle cx="62" cy="62" r="${r}" fill="none" stroke="#1e293b" stroke-width="10"/>
+        <circle cx="62" cy="62" r="${r}" fill="none" stroke="${stroke}" stroke-width="10" stroke-linecap="round"
+          stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 62 62)"/>
+        <text x="62" y="59" text-anchor="middle" fill="#f8fafc" font-size="28" font-weight="800">${score}</text>
+        <text x="62" y="79" text-anchor="middle" fill="${stroke}" font-size="12" font-weight="700">Grade ${grade}</text>
+      </svg>`;
+    }
+
+    function renderTrendSvg(points) {
+      const w = 640, h = 210, padL = 42, padR = 24, padT = 22, padB = 32;
+      const pw = w - padL - padR, ph = h - padT - padB;
+      const stepX = pw / Math.max(1, points.length - 1);
+      const maxP0 = Math.max(1, ...points.map(p => p.p0));
+      const scorePts = points.map((p, i) => `${(padL + i * stepX).toFixed(1)},${(padT + ph - (p.score / 100) * ph).toFixed(1)}`).join(' ');
+      const p0Pts = points.map((p, i) => `${(padL + i * stepX).toFixed(1)},${(padT + ph - (p.p0 / maxP0) * (ph * 0.72)).toFixed(1)}`).join(' ');
+      const dots = points.map((p, i) => {
+        const x = (padL + i * stepX).toFixed(1);
+        const y = (padT + ph - (p.score / 100) * ph).toFixed(1);
+        return `<circle cx="${x}" cy="${y}" r="4.5" fill="#38bdf8"/><text x="${x}" y="${h - 10}" text-anchor="middle" fill="#94a3b8" font-size="11">${p.label}</text>`;
+      }).join('');
+      return `<svg viewBox="0 0 ${w} ${h}" class="w-full h-auto">
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + ph}" stroke="#334155"/>
+        <line x1="${padL}" y1="${padT + ph}" x2="${w - padR}" y2="${padT + ph}" stroke="#334155"/>
+        <text x="${padL - 8}" y="${padT + 4}" text-anchor="end" fill="#64748b" font-size="10">100</text>
+        <text x="${padL - 8}" y="${padT + ph + 3}" text-anchor="end" fill="#64748b" font-size="10">0</text>
+        <polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="${scorePts}"/>
+        <polyline fill="none" stroke="#f87171" stroke-width="2" stroke-dasharray="5 4" points="${p0Pts}"/>
+        ${dots}
+      </svg>`;
+    }
+
+    function renderDemo() {
+      const d = SAMPLE_CRAWLS[currentSiteKey];
+      document.getElementById('demoUrlBadge').textContent = d.domain;
+      document.getElementById('healthRingWrap').innerHTML = renderHealthRing(d.score, d.grade);
+      document.getElementById('issueSummaryBadges').innerHTML = `
+        <span class="rounded-md bg-rose-500/15 border border-rose-500/30 px-2.5 py-1 text-rose-300">${d.p0} P0 Critical</span>
+        <span class="rounded-md bg-amber-500/15 border border-amber-500/30 px-2.5 py-1 text-amber-300">${d.p1} P1 Warning</span>
+        <span class="rounded-md bg-slate-800 px-2.5 py-1 text-slate-300">${d.p2} P2 Notice</span>
+      `;
+      document.getElementById('pillarBars').innerHTML = d.pillars.map(p => `
+        <div>
+          <div class="flex justify-between text-[11px] mb-1"><span class="text-slate-300">${p.name}</span><span class="font-semibold text-white">${p.val}%</span></div>
+          <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-sky-400 to-emerald-400" style="width:${p.val}%"></div></div>
+        </div>
+      `).join('');
+
+      document.getElementById('remediationList').innerHTML = d.remediation.map((r, idx) => {
+        const badge = r.sev === 'P0' ? 'bg-rose-500/20 text-rose-300 border-rose-500/40' : r.sev === 'P1' ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-sky-500/20 text-sky-300 border-sky-500/40';
+        return `<div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="rounded border px-1.5 py-0.5 text-[10px] font-bold ${badge}">${r.sev}</span>
+              <span class="font-semibold text-sm text-white">${r.title}</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] text-slate-400">${r.count} URLs</span>
+              <button type="button" data-push-idx="${idx}" class="demo-push-btn rounded border border-slate-700 bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-sky-300 hover:border-sky-400 transition">Push to Jira/Linear</button>
+            </div>
+          </div>
+          <p class="mt-1.5 text-xs text-slate-400">${r.fix}</p>
+        </div>`;
+      }).join('');
+
+      document.querySelectorAll('.demo-push-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = d.remediation[Number(btn.dataset.pushIdx)];
+          showToast(`Prepared ${item.sev} ticket payload for "${item.id}"`);
+        });
+      });
+
+      renderExplorerTable();
+
+      document.getElementById('logBotBars').innerHTML = d.bots.map(b => `
+        <div>
+          <div class="flex justify-between text-xs mb-1"><span class="text-slate-200 font-medium">${b.name}</span><span class="font-mono text-slate-400">${b.hits.toLocaleString()} hits (${b.pct}%)</span></div>
+          <div class="h-2 rounded-full bg-slate-800 overflow-hidden"><div class="h-full rounded-full ${b.color}" style="width:${b.pct}%"></div></div>
+        </div>
+      `).join('');
+
+      document.getElementById('logFindings').innerHTML = d.logFindings.map(f => `
+        <div class="rounded-lg border border-slate-800 bg-slate-950/60 p-3">
+          <div class="font-semibold ${f.tone}">${f.label}</div>
+          <div class="mt-1 text-slate-400">${f.desc}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('trendChartContainer').innerHTML = renderTrendSvg(d.trends);
+    }
+
+    function renderExplorerTable() {
+      const d = SAMPLE_CRAWLS[currentSiteKey];
+      const q = (document.getElementById('explorerSearch').value || '').toLowerCase();
+      const st = document.getElementById('explorerStatusFilter').value;
+      const filtered = d.urls.filter(u => (!q || u.url.toLowerCase().includes(q)) && (!st || String(u.status) === st));
+      const tbody = document.getElementById('explorerTableBody');
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="px-3 py-6 text-center text-slate-500">No URLs match current SQLite cursor filter.</td></tr>';
+        document.getElementById('urlInspectorPanel').innerHTML = '<div class="text-slate-500">Select a matching URL to inspect network timings &amp; visual HTML diff.</div>';
+        return;
+      }
+      if (selectedUrlIndex >= filtered.length) selectedUrlIndex = 0;
+      tbody.innerHTML = filtered.map((u, idx) => {
+        const active = idx === selectedUrlIndex ? 'bg-sky-500/10' : 'hover:bg-slate-900/70';
+        const stColor = u.status === 200 ? 'text-emerald-400' : u.status === 301 ? 'text-amber-400' : 'text-rose-400';
+        return `<tr data-url-idx="${idx}" class="explorer-row cursor-pointer transition ${active}">
+          <td class="px-3 py-2.5 font-mono text-[11px] text-slate-200 max-w-[200px] truncate">${u.url}</td>
+          <td class="px-2 py-2.5 font-bold ${stColor}">${u.status}</td>
+          <td class="px-2 py-2.5 font-mono text-sky-300">${u.pr}</td>
+          <td class="px-2 py-2.5 font-mono text-slate-300">${u.ttfb}ms</td>
+          <td class="px-2 py-2.5 text-slate-400">${u.proto}</td>
+        </tr>`;
+      }).join('');
+
+      tbody.querySelectorAll('.explorer-row').forEach(tr => {
+        tr.addEventListener('click', () => {
+          selectedUrlIndex = Number(tr.dataset.urlIdx);
+          renderExplorerTable();
+        });
+      });
+
+      const sel = filtered[selectedUrlIndex];
+      const diffHtml = sel.diff.length
+        ? sel.diff.map(l => `<div class="font-mono text-[11px] ${l.startsWith('+') ? 'text-emerald-400' : 'text-rose-400'}">${l.replace(/</g, '&lt;')}</div>`).join('')
+        : '<div class="text-slate-500">No raw-vs-rendered DOM mutations detected on this URL.</div>';
+
+      document.getElementById('urlInspectorPanel').innerHTML = `
+        <div class="font-semibold text-white mb-1 truncate">${sel.url}</div>
+        <div class="text-[11px] text-slate-400 mb-3">Internal PageRank: <strong class="text-sky-300">${sel.pr}/100</strong> · Protocol: <strong class="text-white">${sel.proto}</strong></div>
+        <div class="rounded-lg border border-slate-800 bg-slate-950/70 p-2.5 mb-3">
+          <div class="font-semibold text-slate-300 mb-1.5">Network &amp; TLS Timing Breakdown</div>
+          <div class="grid grid-cols-4 gap-1.5 text-center font-mono text-[11px]">
+            <div class="rounded bg-slate-900 p-1.5"><div class="text-slate-500">DNS</div><div class="text-white">${sel.dns}ms</div></div>
+            <div class="rounded bg-slate-900 p-1.5"><div class="text-slate-500">TCP</div><div class="text-white">${sel.tcp}ms</div></div>
+            <div class="rounded bg-slate-900 p-1.5"><div class="text-slate-500">TLS</div><div class="text-white">${sel.tls}ms</div></div>
+            <div class="rounded bg-slate-900 p-1.5"><div class="text-slate-500">TTFB</div><div class="text-sky-300">${sel.ttfb}ms</div></div>
+          </div>
+          <div class="mt-2 text-[11px] ${sel.tlsExp <= 30 ? 'text-amber-300' : 'text-emerald-400'}">TLS Certificate Valid · Expires in ${sel.tlsExp} days</div>
+        </div>
+        <div class="rounded-lg border border-slate-800 bg-slate-950/70 p-2.5">
+          <div class="font-semibold text-slate-300 mb-1.5">Raw vs. Rendered HTML Diff</div>
+          <div class="space-y-1">${diffHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderFeatures(filter = 'all') {
+      const items = filter === 'all' ? FEATURES : FEATURES.filter(f => f.cat === filter);
+      document.getElementById('featuresGrid').innerHTML = items.map(f => `
+        <div class="glass-card rounded-xl p-5 hover:border-sky-500/40 transition">
+          <div class="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-lg bg-sky-500/10 border border-sky-500/20 text-sky-400">
+            <i data-lucide="${f.icon}" class="h-4 w-4"></i>
+          </div>
+          <h3 class="text-sm font-bold text-white">${f.title}</h3>
+          <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">${f.desc}</p>
+        </div>
+      `).join('');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function updateCmdOutput() {
+      const pre = document.getElementById('cmdOutputPre');
+      const title = document.getElementById('cmdOutputTitle');
+      if (currentCmdMode === 'cli') {
+        title.textContent = 'Generated Headless CLI Command';
+        const url = document.getElementById('cliTargetUrl').value.trim() || 'https://example.com';
+        const flags = Array.from(document.querySelectorAll('.cli-flag:checked')).map(c => c.value);
+        pre.textContent = `node src/cli.js ${url} \\\n  --max-urls 5000 --concurrency 12 \\\n  ${flags.join(' ')} \\\n  --out ./audit-output`;
+      } else if (currentCmdMode === 'docker') {
+        title.textContent = 'Cloud Worker API & Billing Webhook Stack';
+        pre.textContent = `# Start Cloud Crawl Worker (8787) + Stripe/LemonSqueezy Webhook Server (8788)\ndocker compose up -d\n\n# Trigger a remote cloud crawl from CI or your team dashboard\ncurl -X POST http://localhost:8787/api/crawls \\\n  -H "Authorization: Bearer $TSA_CLOUD_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"startUrl":"https://example.com","maxUrls":50000,"enableHttp2":true}'`;
+      } else {
+        title.textContent = 'MCP Client Configuration (8 Native Tools)';
+        pre.textContent = JSON.stringify({
+          mcpServers: {
+            'tech-seo-auditor': {
+              command: 'node',
+              args: ['/path/to/tech-seo-auditor/src/mcpServer.js']
+            }
+          }
+        }, null, 2);
+      }
+    }
+
+    function renderPricing() {
+      document.getElementById('pricingGrid').innerHTML = PRICING_TIERS.map(t => {
+        const price = isAnnual ? t.annual : t.monthly;
+        const border = t.highlight ? 'border-sky-400/70 ring-1 ring-sky-400/30 bg-slate-900/90' : 'border-slate-800 bg-slate-900/50';
+        return `<div class="rounded-2xl border p-5 flex flex-col justify-between ${border}">
+          <div>
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-white">${t.name}</h3>
+              ${t.highlight ? '<span class="rounded-full bg-sky-500/20 px-2 py-0.5 text-[10px] font-bold text-sky-300">MOST POPULAR</span>' : ''}
+            </div>
+            <div class="mt-3 flex items-baseline gap-1">
+              <span class="text-3xl font-extrabold text-white">$${price}</span>
+              <span class="text-xs text-slate-400">/mo</span>
+            </div>
+            <div class="mt-1 text-xs font-semibold text-emerald-400">${t.limit}</div>
+            <ul class="mt-4 space-y-2 text-xs text-slate-300">
+              ${t.perks.map(p => `<li class="flex items-start gap-2"><i data-lucide="check" class="h-3.5 w-3.5 mt-0.5 text-emerald-400 shrink-0"></i><span>${p}</span></li>`).join('')}
+            </ul>
+          </div>
+          <button type="button" data-tier="${t.name}" class="tier-select-btn mt-6 w-full rounded-xl py-2.5 text-xs font-semibold transition ${t.highlight ? 'bg-sky-500 text-slate-950 hover:bg-sky-400' : 'border border-slate-700 bg-slate-950 text-white hover:border-slate-500'}">
+            ${t.monthly === 0 ? 'Start Free Locally' : `Choose ${t.name}`}
+          </button>
+        </div>`;
+      }).join('');
+      if (window.lucide) window.lucide.createIcons();
+      document.querySelectorAll('.tier-select-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          showToast(`Selected ${btn.dataset.tier} tier — ready to wire to your Stripe / LemonSqueezy checkout URL.`);
+        });
+      });
+    }
+
+    // --- Event Listeners ---
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileNav').classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(a => a.addEventListener('click', () => {
+      document.getElementById('mobileNav').classList.add('hidden');
+    }));
+
+    document.getElementById('sampleSiteSelect').addEventListener('change', (e) => {
+      currentSiteKey = e.target.value;
+      selectedUrlIndex = 0;
+      renderDemo();
+    });
+
+    document.querySelectorAll('.demo-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentDemoTab = btn.dataset.demoTab;
+        document.querySelectorAll('.demo-tab').forEach(b => {
+          const active = b.dataset.demoTab === currentDemoTab;
+          b.className = active
+            ? 'demo-tab rounded-lg bg-sky-500/20 border border-sky-400/40 px-3 py-1.5 text-xs font-semibold text-sky-300'
+            : 'demo-tab rounded-lg border border-transparent px-3 py-1.5 text-xs font-medium text-slate-400 hover:text-white';
+        });
+        document.querySelectorAll('.demo-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`demo-panel-${currentDemoTab}`).classList.remove('hidden');
+      });
+    });
+
+    document.getElementById('explorerSearch').addEventListener('input', () => { selectedUrlIndex = 0; renderExplorerTable(); });
+    document.getElementById('explorerStatusFilter').addEventListener('change', () => { selectedUrlIndex = 0; renderExplorerTable(); });
+
+    document.querySelectorAll('.feat-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.feat-filter').forEach(b => {
+          const active = b === btn;
+          b.className = active
+            ? 'feat-filter rounded-lg bg-sky-500 text-slate-950 px-3 py-1.5 text-xs font-semibold'
+            : 'feat-filter rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white';
+        });
+        renderFeatures(btn.dataset.filter);
+      });
+    });
+
+    document.querySelectorAll('.cmd-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentCmdMode = btn.dataset.cmdMode;
+        document.querySelectorAll('.cmd-mode-btn').forEach(b => {
+          const active = b === btn;
+          b.className = active
+            ? 'cmd-mode-btn rounded-lg bg-sky-500/20 border border-sky-400/40 px-3 py-1.5 text-xs font-semibold text-sky-300'
+            : 'cmd-mode-btn rounded-lg border border-transparent px-3 py-1.5 text-xs font-medium text-slate-400 hover:text-white';
+        });
+        document.getElementById('cliOptionsPanel').classList.toggle('hidden', currentCmdMode !== 'cli');
+        document.getElementById('dockerInfoPanel').classList.toggle('hidden', currentCmdMode !== 'docker');
+        document.getElementById('mcpInfoPanel').classList.toggle('hidden', currentCmdMode !== 'mcp');
+        updateCmdOutput();
+      });
+    });
+
+    document.getElementById('cliTargetUrl').addEventListener('input', updateCmdOutput);
+    document.querySelectorAll('.cli-flag').forEach(cb => cb.addEventListener('change', updateCmdOutput));
+    document.getElementById('copyCmdBtn').addEventListener('click', () => {
+      copyText(document.getElementById('cmdOutputPre').textContent);
+    });
+
+    document.getElementById('billingMonthlyBtn').addEventListener('click', () => {
+      isAnnual = false;
+      document.getElementById('billingMonthlyBtn').className = 'rounded-lg bg-sky-500 px-3.5 py-1.5 text-slate-950';
+      document.getElementById('billingAnnualBtn').className = 'rounded-lg px-3.5 py-1.5 text-slate-400 hover:text-white';
+      renderPricing();
+    });
+    document.getElementById('billingAnnualBtn').addEventListener('click', () => {
+      isAnnual = true;
+      document.getElementById('billingAnnualBtn').className = 'rounded-lg bg-sky-500 px-3.5 py-1.5 text-slate-950';
+      document.getElementById('billingMonthlyBtn').className = 'rounded-lg px-3.5 py-1.5 text-slate-400 hover:text-white';
+      renderPricing();
+    });
+
+    // Modals
+    const deployModal = document.getElementById('deployModal');
+    const toggleDeployModal = (open) => { deployModal.classList.toggle('hidden', !open); deployModal.classList.toggle('flex', open); };
+    document.getElementById('openDeployModalBtn').addEventListener('click', () => toggleDeployModal(true));
+    document.getElementById('closeDeployModalBtn').addEventListener('click', () => toggleDeployModal(false));
+    document.getElementById('doneDeployModalBtn').addEventListener('click', () => toggleDeployModal(false));
+
+    const ddlModal = document.getElementById('ddlModal');
+    const toggleDdlModal = (open) => { ddlModal.classList.toggle('hidden', !open); ddlModal.classList.toggle('flex', open); };
+    document.getElementById('demoExportWarehouseBtn').addEventListener('click', () => toggleDdlModal(true));
+    document.getElementById('closeDdlModalBtn').addEventListener('click', () => toggleDdlModal(false));
+    document.getElementById('doneDdlModalBtn').addEventListener('click', () => toggleDdlModal(false));
+
+    // Initial Render
+    renderDemo();
+    renderFeatures('all');
+    updateCmdOutput();
+    renderPricing();
+    if (window.lucide) window.lucide.createIcons();
+  </script>
+</body>
+</html>
