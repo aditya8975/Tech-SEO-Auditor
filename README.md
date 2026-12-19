@@ -1,61 +1,89 @@
-# Tech SEO Auditor v5.0 Enterprise
+# Tech SEO Auditor
 
-**Local-First, 1M-URL Technical SEO Crawler, WCAG 2.2 Auditor, Server Log Analyzer, Cloud Worker API & 8-Tool MCP Server**
+**All-in-One Technical SEO, Accessibility, Server Log & Content Intelligence Platform**
 
-[Version](https://www.google.com/search?q=.%2Fpackage.json)
-[Node.js](https://www.google.com/search?q=https%3A%2F%2Fnodejs.org)
-[](#testing--verification)
-[](#mcp-server-ai-agent-integration)
-[](#license)
-
-Built directly on primary web standards: **RFC 9110**, **RFC 9309**, **RFC 6596**, **RFC 8288**, **RFC 5646 (BCP 47)**, **RFC 8446**, **WHATWG HTML Living Standard**, **sitemaps.org 0.9**, **Schema.org**, **W3C WCAG 2.2**, and **Google Search Central**.
+Audit websites of any size—from small business sites to 1,000,000-page enterprise stores—in one fast, private desktop and cloud platform.
 
 &lt;/div&gt;
 
 ---
 
-## Verified Benchmarks
+## Overview
 
-| Metric | Measured Result |
-| :--- | :--- |
-| **Crawl Throughput** | `900.9 URLs/sec` (200-page local benchmark) |
-| **Memory Footprint** | `46.8 MB RSS` peak on 200-page benchmark |
-| **Automated Test Coverage** | `67 / 67` checks passing across 8 test suites |
-| **False-Positive Gate** | `0` false alarms on `/clean-page` control URL |
-| **Architecture Scale** | Up to `1,000,000 URLs` via SQLite cursor streaming |
+**Tech SEO Auditor** helps SEO teams, digital agencies, and website owners find and fix the hidden issues that hold back search rankings, site speed, and user experience. Instead of stitching together five separate subscriptions for crawling, log analysis, accessibility checks, and client reporting, it brings everything into one unified workspace with clear, prioritized action plans.
 
 ---
 
-## Key Capabilities
+## What It Can Do
 
-### 1. 1M-URL End-to-End Streaming Architecture
-- **SQLite-First Storage & Cursors (`src/storage.js`)**: Chunked cursor iterators (`iteratePages`, `iterateIssues`, `iterateEdges`), batched transactions, and live Pause / Resume / Stop checkpoints with automatic JSON fallback.
-- **Paginated Electron IPC (`electron/main.js`)**: Caps initial UI IPC payloads at 500 rows (`truncatedForIpc`) while driving table browsing and filtering directly from SQLite cursors (`audit:queryPages`, `audit:queryIssues`).
-- **Constant-RAM Finalization & Export (`src/checks/linkGraph.js`, `src/reporter.js`)**: `Float64Array` streaming PageRank (`computeStreamingPageRank`) plus streaming `pages.csv`, `issues.csv`, and **SARIF 2.1.0** writers (`--stream-export`).
+### Complete Site Crawling & Health Scoring
+- **Scale Without Limits**: Crawl small sites in seconds or audit up to **1,000,000 pages** smoothly with pause, resume, and scheduled recurring runs.
+- **0–100 SEO Health Score**: Get an instant executive score and letter grade (A–F) broken down across Technical Health, Indexability, Content, Performance, Accessibility, and Security.
+- **Prioritized "Fix First" Playbook**: Stop sorting through thousands of raw warnings—see the highest-impact critical issues ranked first with plain-English recommendations.
 
-### 2. HTTP/2, Proxy Tunneling & Network Layer Depth
-- **HTTP/2 Multiplexing (`src/utils/httpClient.js`)**: Optional `undici` HTTP/2 client (`--http2`) with transparent `gzip`, `deflate`, and `br` decompression and `MISSING_HTTP_COMPRESSION` auditing.
-- **HTTP & HTTPS `CONNECT` Proxy Pool (`--proxy`)**: Round-robin proxy rotation with basic proxy authentication and real `HTTP CONNECT` + TLS upgrade tunneling for HTTPS targets.
-- **Granular Timings & TLS Inspector**: Measures DNS, TCP, TLS, TTFB, and Total latency per URL and audits TLS certificates once per HTTPS host (`TLS_CERT_EXPIRED`, `TLS_CERT_EXPIRING_SOON`, `TLS_CERT_INVALID`).
+### Modern Website & Visual Auditing
+- **Full JavaScript & Single-Page App Support**: See your site exactly the way search engines render it, catching hidden content, broken links, or indexability issues caused by client-side scripts.
+- **Visual Comparisons & Previews**: Inspect desktop and mobile viewport captures alongside raw-vs-rendered page changes so developers can spot and fix issues immediately.
+- **Protected & Staging Sites**: Audit password-protected, SSO, and pre-launch staging environments safely before changes go live.
 
-### 3. Technical SEO, Server Logs & Visual SPA Auditing
-- **Server Log Analyzer (`src/checks/logAnalyzer.js`)**: Parses Apache/Nginx Combined Log Format and Cloudflare JSONL logs; detects Search bots (`Googlebot`, `Bingbot`, `Applebot`) and AI crawlers (`GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `PerplexityBot`) to surface **Crawl Budget Waste** and **Unvisited Indexable Pages**.
-- **Internal PageRank & Link Opportunities (`src/checks/linkGraph.js`)**: Power-method PageRank (`0–100`) pairing high-authority donors with orphan or low-inlink pages in the same semantic topic cluster.
-- **Playwright JS Rendering, Visual Diff & WAF Stealth (`src/checks/jsRenderDiff.js`)**: Full SPA link discovery with `RenderSemaphore` (`--js-concurrency`), third-party tracker blocking, console/network error capture, disk-saved Desktop (`1440×900`) & Mobile (`390×844`) screenshots, line-level Raw vs. Rendered HTML Diff, Interactive Browser Login (`--storage-state`), and optional `stealthMode`.
-- **Deep Audit Depth**: External broken links (`--check-external`), Image/CSS/JS asset & CLS audit (`--check-assets`), nested Schema.org + RDFa Rich Results validation, faceted crawl trap detection (`FACETED_CRAWL_TRAP`), pagination/UTM hygiene, boilerplate-stripped readability (`--readability`), WCAG 2.2 (`axe-core`), and Lighthouse CWV.
+### Search & AI Crawler Log Intelligence
+- **Real Bot Visibility**: Analyze website server logs to see exactly how **Googlebot**, **Bingbot**, and **Applebot**—as well as AI crawlers like **GPTBot**, **ClaudeBot**, and **PerplexityBot**—actually crawl your site.
+- **Eliminate Crawl Budget Waste**: Automatically cross-reference log activity against your site crawl to spot wasted bot hits on broken/redirected pages and uncover important pages search engines haven't visited.
 
-### 4. Neural Embeddings, Multi-Language NLP & Off-Page Data
-- **Near-$O(N)$ Duplicate & Cannibalization Detection (`src/checks/duplicates.js`, `src/checks/embeddings.js`)**: 4-band 16-bit SimHash near-duplicates + multi-band random hyperplane LSH keyword cannibalization (`--cannibalization`) backed by pluggable **ONNX (`all-MiniLM-L6-v2`)**, **OpenAI**, **Gemini**, or zero-download multilingual dense embeddings.
-- **Multi-Language Spellchecking (`src/checks/spellingGrammar.js`)**: Pluggable `nspell` / Hunspell (`.aff`/`.dic`), 220+ curated web/SEO misspellings, and optional LanguageTool API.
-- **Off-Page Authority Connectors (`src/integrations/offPageApi.js`)**: Pluggable **DataForSEO** (`backlinks/summary`) and **Majestic** (`GetIndexItemInfo`) connectors attaching Referring Domains, Backlinks, Trust Flow, and Spam Score directly to crawled URLs.
+### Content, Topic & Internal Linking Intelligence
+- **Internal PageRank & Link Opportunities**: Identify your strongest authority pages and get automatic suggestions for where to add internal links to boost underperforming or orphan pages.
+- **Duplicate & Keyword Cannibalization Detection**: Catch near-duplicate pages and competing URLs targeting the same search intent across multiple languages.
+- **Content Quality & Readability**: Measure reading ease, flag thin main content, and run multi-language spelling and grammar checks without boilerplate navigation skewing results.
 
-### 5. Enterprise Workflows, Cloud Worker & Commercial Ops
-- **Historical Projects Workspace (`src/workspace.js`)**: Persistent per-domain crawl history with inline SVG Health Score & P0 Critical trend charts.
-- **Issue Trackers, BI Warehouses & OAuth2 (`src/integrations/`)**: 1-click push to **Jira**, **Linear (GraphQL)**, and **GitHub Issues**; streaming **BigQuery & Snowflake** NDJSON + auto-generated JSON schemas and Snowflake DDL (`--warehouse-export`); localhost loopback **OAuth2 PKCE** desktop sign-in for Google Search Console & GA4.
-- **Cloud Crawl Worker REST API (`src/cloud/workerServer.js`)**: Deployable Node + Docker Compose team server (`POST /api/crawls`, `GET /api/crawls/:id`, `GET /api/crawls/:id/pages`, `GET /api/projects`) with Bearer API-key authentication.
-- **Offline Ed25519 Licensing & Billing Webhooks (`src/licensing.js`, `src/cloud/licenseServer.js`)**: Cryptographically signed `TSA4.` keys (`FREE`, `PRO`, `AGENCY`, `ENTERPRISE`), `runSiteAudit` tier enforcement, HMAC-SHA256 verified **Stripe** and **LemonSqueezy** webhook minting server, opt-in PII-scrubbed crash telemetry (`src/telemetry.js`), `electron-updater`, and Windows/macOS code-signing CI (`.github/workflows/release-sign.yml`).
+### Accessibility, Performance, Rich Results & Security
+- **WCAG 2.2 Accessibility Auditing**: Detect accessibility barriers across your pages alongside technical SEO checks.
+- **Rich Results & Structured Data Validation**: Verify Product, FAQ, Breadcrumb, Event, Article, and Job Posting markup for search eligibility.
+- **Speed, Mobile & Security Checks**: Audit Core Web Vitals, oversized images and scripts, mobile usability, missing compression, crawl traps, and expiring SSL/TLS certificates.
 
+### Reporting, Historical Trends & Team Workflows
+- **White-Label Executive Reports**: Export branded, client-ready PDF and interactive HTML reports with your agency's name and colors in one click.
+- **Historical Projects & Trend Charts**: Track Health Score, critical issues, and indexable pages over time across every client domain, and compare any two crawls side-by-side to catch regressions.
+- **Connected Team Workflows**:
+  - Push top issues directly to **Jira**, **Linear**, or **GitHub Issues**.
+  - Connect **Google Search Console** and **Google Analytics 4** with one-click Google sign-in.
+  - Enrich pages with off-page backlink and authority metrics (**DataForSEO** & **Majestic**).
+  - Export datasets directly for **BigQuery**, **Snowflake**, and **Looker Studio**, and send audit alerts to **Slack**, **Discord**, **Teams**, or email.
+  - Connect directly to AI assistants to query crawls, review regressions, and generate remediation plans conversationally.
 
-## License
+---
 
-MIT — see `LICENSE` for details.
+## Who It's Built For
+
+- **SEO Agencies & Consultants**: Run fast audits, track multi-month client progress, and deliver white-label PDF reports without per-seat SaaS bloat.
+- **E-Commerce & Publishing Teams**: Catch faceted crawl traps, duplicate product variants, and wasted crawl budget across tens or hundreds of thousands of URLs.
+- **Product & Engineering Teams**: Catch SEO and accessibility regressions automatically before releases hit production and send clear tickets straight to issue trackers.
+
+---
+
+## How It Compares
+
+| Capability | Tech SEO Auditor | Traditional Desktop Crawlers | Cloud-Only Enterprise Platforms |
+| :--- | :---: | :---: | :---: |
+| **Up to 1M-URL Crawling** | Included | Included | Enterprise Tier |
+| **Search + AI Bot Log Analyzer** | Built-in | Separate Paid Tool | Paid Add-on |
+| **Prioritized "Fix First" & Link Suggestions** | Built-in | Manual Analysis | Enterprise Tier |
+| **White-Label PDF & Trend Charts** | Built-in | Limited / Manual | Included |
+| **AI Assistant Integration** | Built-in | Not Available | Not Available |
+| **Desktop + Self-Hosted Cloud Option** | Both Included | Desktop Only | Cloud Only |
+
+---
+
+## Editions
+
+| Edition | Crawl Capacity | Best For |
+| :--- | :--- | :--- |
+| **Free** | Up to 500 URLs | Freelancers, personal sites, and quick technical health checks |
+| **Pro** | Up to 100,000 URLs | Growing websites needing log analysis, white-label PDFs, content intelligence, and issue tracker sync |
+| **Agency** | Up to 500,000 URLs | Multi-client agencies needing historical project tracking, off-page metrics, and BI warehouse exports |
+| **Enterprise** | Up to 1,000,000 URLs | Large organizations needing remote team crawling, proxy rotation, and unlimited seats |
+
+---
+
+## Live Interactive Preview
+
+Explore the full interactive product showcase—including live sample audits, server log insights, and historical trend charts—via the included GitHub Pages showcase site (`index.html`).
