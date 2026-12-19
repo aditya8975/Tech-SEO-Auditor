@@ -4,8 +4,6 @@
 
 Audit websites of any size—from small business sites to 1,000,000-page enterprise stores—in one fast, private desktop and cloud platform.
 
-&lt;/div&gt;
-
 ---
 
 ## Overview
