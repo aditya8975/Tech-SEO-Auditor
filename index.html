@@ -39,8 +39,17 @@
         <a href="#cli-mcp" class="hover:text-white transition">CLI &amp; MCP</a>
         <a href="#compare" class="hover:text-white transition">Compare</a>
         <a href="#pricing" class="hover:text-white transition">Tiers</a>
+        <a href="#contact" class="hover:text-white transition">Contact</a>
       </nav>
-     
+      <div class="flex items-center gap-2">
+        <a href="mailto:adityakatare35@gmail.com" class="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-sky-500 px-3.5 py-1.5 text-xs font-semibold text-slate-950 hover:bg-sky-400 transition">
+          <i data-lucide="mail" class="h-3.5 w-3.5"></i>
+          Contact
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" class="md:hidden rounded-lg border border-slate-700 p-2 text-slate-300 hover:text-white">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
     </div>
     <div id="mobileNav" class="hidden border-t border-slate-800 bg-slate-950 px-4 py-3 md:hidden">
       <div class="flex flex-col gap-2.5 text-sm font-medium text-slate-300">
@@ -49,6 +58,7 @@
         <a href="#cli-mcp" class="mobile-nav-link py-1 hover:text-white">CLI &amp; MCP</a>
         <a href="#compare" class="mobile-nav-link py-1 hover:text-white">Compare</a>
         <a href="#pricing" class="mobile-nav-link py-1 hover:text-white">Tiers</a>
+        <a href="#contact" class="mobile-nav-link py-1 text-sky-300 hover:text-sky-200 font-semibold">Contact</a>
       </div>
     </div>
   </header>
@@ -74,6 +84,9 @@
           </a>
           <a href="#cli-mcp" class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-5 py-3 text-sm font-semibold text-white hover:border-slate-500 transition">
             <i data-lucide="terminal" class="h-4 w-4 text-emerald-400"></i> Build CLI / MCP Command
+          </a>
+          <a href="mailto:adityakatare35@gmail.com" class="inline-flex items-center gap-2 rounded-xl border border-sky-500/40 bg-sky-500/10 px-5 py-3 text-sm font-semibold text-sky-300 hover:bg-sky-500/20 transition">
+            <i data-lucide="mail" class="h-4 w-4"></i> Contact
           </a>
         </div>
       </div>
@@ -399,6 +412,47 @@
     <div id="pricingGrid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
   </section>
 
+  <!-- Contact Section -->
+  <section id="contact" class="border-t border-slate-800/70 bg-slate-950/50 py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-6 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-6">
+          <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Get In Touch</span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-white">Questions, Licensing or Enterprise Setup?</h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+            Reach out for product questions, enterprise licensing, custom deployment, or partnership enquiries. We usually reply within one business day.
+          </p>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="glass-card rounded-2xl p-5 sm:p-6">
+            <div class="flex items-start gap-3">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-400">
+                <i data-lucide="mail" class="h-5 w-5"></i>
+              </span>
+              <div class="min-w-0">
+                <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Email</div>
+                <a href="mailto:adityakatare35@gmail.com" class="mt-0.5 block truncate font-mono text-sm sm:text-base font-semibold text-sky-300 hover:text-sky-200 transition">
+                  adityakatare35@gmail.com
+                </a>
+              </div>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-2.5">
+              <a href="mailto:adityakatare35@gmail.com?subject=Tech%20SEO%20Auditor%20v5.0%20Enquiry" class="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-sky-500/25 hover:bg-sky-400 transition">
+                <i data-lucide="send" class="h-4 w-4"></i> Send an Email
+              </a>
+              <button id="copyEmailBtn" type="button" data-email="adityakatare35@gmail.com" class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-2.5 text-sm font-semibold text-white hover:border-sky-400 transition">
+                <i data-lucide="copy" class="h-4 w-4 text-emerald-400"></i> Copy Email
+              </button>
+            </div>
+            <p class="mt-4 rounded-lg border border-slate-800 bg-slate-900/70 p-3 text-xs text-slate-400">
+              For bug reports or feature requests, include your <strong class="text-slate-200">crawl size</strong> and <strong class="text-slate-200">platform</strong> (Windows / macOS / Linux) so we can respond faster.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Footer -->
   <footer class="border-t border-slate-800/80 bg-slate-950 py-10">
     <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8 text-xs text-slate-400">
@@ -406,7 +460,13 @@
         <span class="flex h-6 w-6 items-center justify-center rounded bg-gradient-to-br from-sky-400 to-emerald-400 text-slate-950 font-extrabold text-[11px]">TS</span>
         <span class="font-semibold text-slate-200">Tech SEO Auditor v5.0 Production Enterprise</span>
       </div>
-      <div>Built on RFC 9110, RFC 9309, RFC 8446, WHATWG HTML, Schema.org &amp; W3C WCAG 2.2.</div>
+      <div class="flex items-center gap-4">
+        <a href="mailto:adityakatare35@gmail.com" class="inline-flex items-center gap-1.5 text-slate-300 hover:text-sky-300 transition">
+          <i data-lucide="mail" class="h-4 w-4"></i>
+          adityakatare35@gmail.com
+        </a>
+        <span class="hidden sm:inline">Built on RFC 9110, RFC 9309, RFC 8446, WHATWG HTML, Schema.org &amp; W3C WCAG 2.2.</span>
+      </div>
     </div>
   </footer>
 
@@ -934,10 +994,19 @@
       renderPricing();
     });
 
+    // Copy contact email
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    if (copyEmailBtn) {
+      copyEmailBtn.addEventListener('click', () => {
+        copyText(copyEmailBtn.dataset.email || 'adityakatare35@gmail.com');
+      });
+    }
+
     // Modals
     const deployModal = document.getElementById('deployModal');
     const toggleDeployModal = (open) => { deployModal.classList.toggle('hidden', !open); deployModal.classList.toggle('flex', open); };
-    document.getElementById('openDeployModalBtn').addEventListener('click', () => toggleDeployModal(true));
+    const openDeployBtn = document.getElementById('openDeployModalBtn');
+    if (openDeployBtn) openDeployBtn.addEventListener('click', () => toggleDeployModal(true));
     document.getElementById('closeDeployModalBtn').addEventListener('click', () => toggleDeployModal(false));
     document.getElementById('doneDeployModalBtn').addEventListener('click', () => toggleDeployModal(false));
 
