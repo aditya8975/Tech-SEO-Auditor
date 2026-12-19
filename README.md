@@ -1,5 +1,3 @@
-&lt;div align=&quot;center&quot;&gt;
-
 # Tech SEO Auditor v5.0 Enterprise
 
 **Local-First, 1M-URL Technical SEO Crawler, WCAG 2.2 Auditor, Server Log Analyzer, Cloud Worker API & 8-Tool MCP Server**
