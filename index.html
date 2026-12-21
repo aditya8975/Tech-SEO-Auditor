@@ -400,17 +400,7 @@
   </section>
 
   <!-- Commercial Tiers -->
-  <section id="pricing" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-    <div class="flex flex-col items-center text-center mb-10">
-      <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Ed25519 Offline License Tiers</span>
-      <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-white">Built-In Entitlement Engine for Commercial Launch</h2>
-      <div class="mt-4 inline-flex items-center rounded-xl border border-slate-800 bg-slate-900 p-1 text-xs font-semibold">
-        <button id="billingMonthlyBtn" type="button" class="rounded-lg bg-sky-500 px-3.5 py-1.5 text-slate-950">Monthly</button>
-        <button id="billingAnnualBtn" type="button" class="rounded-lg px-3.5 py-1.5 text-slate-400 hover:text-white">Annual (Save 20%)</button>
-      </div>
-    </div>
-    <div id="pricingGrid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
-  </section>
+
 
   <!-- Contact Section -->
   <section id="contact" class="border-t border-slate-800/70 bg-slate-950/50 py-16">
@@ -655,12 +645,7 @@
       { cat: 'enterprise', icon: 'key-round', title: 'Ed25519 Licensing & Stripe/LemonSqueezy', desc: 'Offline Ed25519 key verification, HMAC-verified Stripe/LemonSqueezy webhook keygen, Authenticode/Notarization CI & auto-updates.' }
     ];
 
-    const PRICING_TIERS = [
-      { name: 'Free', monthly: 0, annual: 0, limit: '500 URLs / crawl', highlight: false, perks: ['Full RFC technical checks & WCAG 2.2', 'HTML, CSV & SARIF 2.1.0 reports', '8-Tool Local MCP Server', 'CLI & Desktop UI'] },
-      { name: 'Pro', monthly: 29, annual: 23, limit: '100,000 URLs / crawl', highlight: false, perks: ['Everything in Free + White-Label PDF', 'Server Log Analyzer (Search + AI Bots)', 'Neural Embeddings & Cannibalization', 'Jira, Linear & GitHub 1-Click Sync'] },
-      { name: 'Agency', monthly: 79, annual: 63, limit: '500,000 URLs / crawl', highlight: true, perks: ['Everything in Pro + 5 Seats', 'BigQuery & Snowflake Streaming Export', 'DataForSEO / Majestic Off-Page API', 'Historical Multi-Crawl Projects Workspace'] },
-      { name: 'Enterprise', monthly: 199, annual: 159, limit: '1,000,000 URLs / crawl', highlight: false, perks: ['Everything in Agency + Unlimited Seats', 'Self-Hosted Cloud Worker REST API', 'HTTP/2 + HTTPS Proxy Pool Rotation', 'Custom Signed Installers & Priority SLA'] }
-    ];
+  
 
     // --- State ---
     let currentSiteKey = 'ecommerce';
@@ -884,37 +869,7 @@
       }
     }
 
-    function renderPricing() {
-      document.getElementById('pricingGrid').innerHTML = PRICING_TIERS.map(t => {
-        const price = isAnnual ? t.annual : t.monthly;
-        const border = t.highlight ? 'border-sky-400/70 ring-1 ring-sky-400/30 bg-slate-900/90' : 'border-slate-800 bg-slate-900/50';
-        return `<div class="rounded-2xl border p-5 flex flex-col justify-between ${border}">
-          <div>
-            <div class="flex items-center justify-between">
-              <h3 class="text-base font-bold text-white">${t.name}</h3>
-              ${t.highlight ? '<span class="rounded-full bg-sky-500/20 px-2 py-0.5 text-[10px] font-bold text-sky-300">MOST POPULAR</span>' : ''}
-            </div>
-            <div class="mt-3 flex items-baseline gap-1">
-              <span class="text-3xl font-extrabold text-white">$${price}</span>
-              <span class="text-xs text-slate-400">/mo</span>
-            </div>
-            <div class="mt-1 text-xs font-semibold text-emerald-400">${t.limit}</div>
-            <ul class="mt-4 space-y-2 text-xs text-slate-300">
-              ${t.perks.map(p => `<li class="flex items-start gap-2"><i data-lucide="check" class="h-3.5 w-3.5 mt-0.5 text-emerald-400 shrink-0"></i><span>${p}</span></li>`).join('')}
-            </ul>
-          </div>
-          <button type="button" data-tier="${t.name}" class="tier-select-btn mt-6 w-full rounded-xl py-2.5 text-xs font-semibold transition ${t.highlight ? 'bg-sky-500 text-slate-950 hover:bg-sky-400' : 'border border-slate-700 bg-slate-950 text-white hover:border-slate-500'}">
-            ${t.monthly === 0 ? 'Start Free Locally' : `Choose ${t.name}`}
-          </button>
-        </div>`;
-      }).join('');
-      if (window.lucide) window.lucide.createIcons();
-      document.querySelectorAll('.tier-select-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          showToast(`Selected ${btn.dataset.tier} tier — ready to wire to your Stripe / LemonSqueezy checkout URL.`);
-        });
-      });
-    }
+
 
     // --- Event Listeners ---
     document.getElementById('mobileMenuBtn').addEventListener('click', () => {
@@ -981,18 +936,7 @@
       copyText(document.getElementById('cmdOutputPre').textContent);
     });
 
-    document.getElementById('billingMonthlyBtn').addEventListener('click', () => {
-      isAnnual = false;
-      document.getElementById('billingMonthlyBtn').className = 'rounded-lg bg-sky-500 px-3.5 py-1.5 text-slate-950';
-      document.getElementById('billingAnnualBtn').className = 'rounded-lg px-3.5 py-1.5 text-slate-400 hover:text-white';
-      renderPricing();
-    });
-    document.getElementById('billingAnnualBtn').addEventListener('click', () => {
-      isAnnual = true;
-      document.getElementById('billingAnnualBtn').className = 'rounded-lg bg-sky-500 px-3.5 py-1.5 text-slate-950';
-      document.getElementById('billingMonthlyBtn').className = 'rounded-lg px-3.5 py-1.5 text-slate-400 hover:text-white';
-      renderPricing();
-    });
+   
 
     // Copy contact email
     const copyEmailBtn = document.getElementById('copyEmailBtn');
